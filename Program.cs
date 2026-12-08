@@ -1,11 +1,13 @@
-﻿namespace lab
+﻿using System;
+
+class Program
 {
-    internal class Program
+    static void Main(string[] args)
     {
-        static void Main(string[] args)
-        {
-            Console.WriteLine("Hello, World!");
-        }
+        Logger.GetInstance().Log("Program started.");
+
+        Player test = new Player(999, "Tester", 100, 1);
+
+        Console.WriteLine(test);
     }
 }
-//gdvcgdv
