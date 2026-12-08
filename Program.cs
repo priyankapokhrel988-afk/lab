@@ -1,19 +1,4 @@
-﻿//using System;
-
-//class Program
-//{
-//    static void Main(string[] args)
-//    {
-//        Logger.GetInstance().Log("Program started.");
-
-//        Player test = new Player(999, "Tester", 100, 1);
-
-//        Console.WriteLine(test);
-//    }
-//} test 1
-
-
-
+﻿
 using System;
 using System.Collections.Generic;
 
@@ -86,6 +71,23 @@ class Program
 
         Logger.GetInstance().Log("Binary search for Id " +
                                  id + ": " + checks + " checks.");
+
+        // Exercise 5: Create leaderboard
+        players.Sort();
+
+        ShowPlayers("Leaderboard (highest score first)", players);
+
+        // Get top 3 players
+        List<Player> top3 = players.GetRange(
+            0, Math.Min(3, players.Count));
+
+        // Save leaderboard to JSON
+        PlayerStore leaderboardStore =
+            new PlayerStore("leaderboard.json");
+
+        leaderboardStore.Save(top3);
+
+        Logger.GetInstance().Log("Program finished.");
     }
 
     // Exercise 2: Create starter players
@@ -117,7 +119,8 @@ class Program
     }
 
     // Exercise 3: Linear search by name
-    static int LinearSearchByName(List<Player> players, string name, out int checks)
+    static int LinearSearchByName(
+        List<Player> players, string name, out int checks)
     {
         checks = 0;
 
@@ -153,7 +156,8 @@ class Program
     }
 
     // Exercise 4: Binary search by Id
-    static int BinarySearchById(List<Player> players, int id, out int checks)
+    static int BinarySearchById(
+        List<Player> players, int id, out int checks)
     {
         checks = 0;
 
@@ -202,4 +206,3 @@ class Program
         }
     }
 }
-

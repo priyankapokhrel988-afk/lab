@@ -1,18 +1,15 @@
 ﻿
 using System;
 
-public class Player
+public class Player : IComparable<Player>
 {
-    // Four public properties
     public int Id { get; set; }
     public string Name { get; set; }
     public int Score { get; set; }
     public int Level { get; set; }
 
-    // Empty constructor
     public Player() { }
 
-    // Constructor with four parameters
     public Player(int id, string name, int score, int level)
     {
         Id = id;
@@ -24,5 +21,11 @@ public class Player
     public override string ToString()
     {
         return $"{Id,-6}{Name,-10}{Score,7}{Level,7}";
+    }
+
+    // Exercise 5: Compare players by score
+    public int CompareTo(Player other)
+    {
+        return other.Score.CompareTo(this.Score);
     }
 }
