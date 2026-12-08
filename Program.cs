@@ -12,6 +12,7 @@
 //    }
 //} test 1
 
+
 using System;
 using System.Collections.Generic;
 
@@ -35,8 +36,33 @@ class Program
         }
 
         ShowPlayers("All players (file order)", players);
+
+        // Exercise 3: Linear search by name
+        Console.Write("\nEnter a player name to find: ");
+
+        string name = Console.ReadLine();
+
+        int checks;
+
+        int index = LinearSearchByName(players, name, out checks);
+
+        if (index != -1)
+        {
+            Console.WriteLine("Found " + players[index].Name +
+                              " at index " + index +
+                              " after " + checks + " checks.");
+        }
+        else
+        {
+            Console.WriteLine(name + " not found after " +
+                              checks + " checks.");
+        }
+
+        Logger.GetInstance().Log("Linear search for '" +
+                                 name + "': " + checks + " checks.");
     }
 
+    // Exercise 2: Create starter players
     static List<Player> SeedPlayers()
     {
         List<Player> players = new List<Player>();
@@ -53,6 +79,7 @@ class Program
         return players;
     }
 
+    // Exercise 2: Display players
     static void ShowPlayers(string title, List<Player> players)
     {
         Console.WriteLine();
@@ -62,4 +89,23 @@ class Program
         foreach (Player p in players)
             Console.WriteLine(p);
     }
+
+    // Exercise 3: Linear search by name
+    static int LinearSearchByName(List<Player> players, string name, out int checks)
+    {
+        checks = 0;
+
+        for (int i = 0; i < players.Count; i++)
+        {
+            checks++;
+
+            if (players[i].Name.Equals(name, StringComparison.OrdinalIgnoreCase))
+            {
+                return i;
+            }
+        }
+
+        return -1;
+    }
 }
+
