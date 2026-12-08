@@ -13,6 +13,7 @@
 //} test 1
 
 
+
 using System;
 using System.Collections.Generic;
 
@@ -22,6 +23,7 @@ class Program
     {
         Logger.GetInstance().Log("Program started.");
 
+        // Exercise 2: Load players
         PlayerStore store = new PlayerStore("players.json");
 
         List<Player> players = store.Load();
@@ -60,6 +62,30 @@ class Program
 
         Logger.GetInstance().Log("Linear search for '" +
                                  name + "': " + checks + " checks.");
+
+        // Exercise 4: Bubble sort and binary search
+        BubbleSortById(players);
+
+        ShowPlayers("Players sorted by Id", players);
+
+        int id = ReadInt("\nEnter a player Id to find: ");
+
+        index = BinarySearchById(players, id, out checks);
+
+        if (index != -1)
+        {
+            Console.WriteLine("Found " + players[index].Name +
+                              " (Id " + id + ") at index " +
+                              index + " after " + checks + " checks.");
+        }
+        else
+        {
+            Console.WriteLine("Id " + id +
+                              " not found after " + checks + " checks.");
+        }
+
+        Logger.GetInstance().Log("Binary search for Id " +
+                                 id + ": " + checks + " checks.");
     }
 
     // Exercise 2: Create starter players
@@ -99,13 +125,81 @@ class Program
         {
             checks++;
 
-            if (players[i].Name.Equals(name, StringComparison.OrdinalIgnoreCase))
+            if (players[i].Name.Equals(
+                name, StringComparison.OrdinalIgnoreCase))
             {
                 return i;
             }
         }
 
         return -1;
+    }
+
+    // Exercise 4: Bubble sort by Id
+    static void BubbleSortById(List<Player> players)
+    {
+        for (int i = 0; i < players.Count - 1; i++)
+        {
+            for (int j = 0; j < players.Count - i - 1; j++)
+            {
+                if (players[j].Id > players[j + 1].Id)
+                {
+                    Player temp = players[j];
+                    players[j] = players[j + 1];
+                    players[j + 1] = temp;
+                }
+            }
+        }
+    }
+
+    // Exercise 4: Binary search by Id
+    static int BinarySearchById(List<Player> players, int id, out int checks)
+    {
+        checks = 0;
+
+        int left = 0;
+        int right = players.Count - 1;
+
+        while (left <= right)
+        {
+            int mid = left + (right - left) / 2;
+
+            checks++;
+
+            if (players[mid].Id == id)
+            {
+                return mid;
+            }
+            else if (players[mid].Id < id)
+            {
+                left = mid + 1;
+            }
+            else
+            {
+                right = mid - 1;
+            }
+        }
+
+        return -1;
+    }
+
+    // Exercise 4: Read integer input
+    static int ReadInt(string prompt)
+    {
+        while (true)
+        {
+            Console.Write(prompt);
+
+            try
+            {
+                return Convert.ToInt32(Console.ReadLine());
+            }
+            catch (FormatException)
+            {
+                Console.WriteLine(
+                    "Please enter a whole number, for example 106.");
+            }
+        }
     }
 }
 
